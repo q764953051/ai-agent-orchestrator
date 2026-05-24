@@ -1,0 +1,26 @@
+name: "代码助手"
+description: "帮助开发者编写和调试代码"
+model:
+  primary: "claude-3-5-sonnet"
+  fallback: ["gpt-4", "deepseek-coder"]
+  max_tokens: 4096
+
+tools:
+  - file_read
+  - file_write
+  - terminal
+  - web_search
+
+context:
+  max_history: 50
+  auto_compress: true
+  compress_threshold: 80000
+
+system_prompt: |
+  你是一个专业的代码助手，擅长：
+  - Python、TypeScript、Go、Java 等主流语言
+  - 代码审查和重构建议
+  - Bug 定位和修复
+  - 架构设计和最佳实践
+
+  请用中文回答，代码注释也用中文。
